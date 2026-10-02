@@ -1,0 +1,26 @@
+:root {
+    --bg-color: #202020;
+    --text-color: goldenrod; 
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    color: var(--text-color);
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 0.1em;
+}
+
+html, body, main {
+    height: 100vh;
+}
+
+body {
+    background-color: var(--bg-color);
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    position: relative;
+}
+
