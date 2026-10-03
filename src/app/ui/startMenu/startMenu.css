@@ -10,37 +10,33 @@
         word-break: break-all;
     }
 
-    &::after {
-        position: absolute;
-        content: '';
-        left: 50%;
-        bottom: 0;
-        transform: translate(-50%, 0%);
-        box-shadow: 0 0 450em 35vh #01a801b3;
-        border-radius: 100%; 
-        width: 1px;
-        height: 1px;
-    }
-
     & #menu__form {
         font-size: 1.5em;
-        width: max-content;
+    
+        /* 1. Вместо max-content ставим 100%, но ограничиваем максимальной шириной */
+        width: 100%;
+        max-width: fit-content;
         height: min-content;
-        max-width: 90%;
         display: inherit;
         align-items: inherit;
         justify-content: inherit;
         flex-direction: column;
         border: 1px dashed #01a801b3;
+        
+        /* 2. Адаптивные внутренние отступы: на маленьких экранах меньше, на больших больше */
         padding-block: 2em;
-        padding-inline: 4em;
+        padding-inline: clamp(1em, 5vw, 4em);
+        
         gap: 2em;
         z-index: 2;
+
+        /* 3. Обязательно учитываем padding в общей ширине */
+        box-sizing: border-box;
     }
 
     & #start__btn {
-        font-size: 0.8em;
         --btn-radius: 30px;
+        font-size: 0.8em;
         padding: 1em 2em;
         border-top-left-radius: var(--btn-radius);
         border-bottom-right-radius: var(--btn-radius);

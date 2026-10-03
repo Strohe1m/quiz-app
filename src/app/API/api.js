@@ -13,4 +13,3 @@ export async function get () {
     return questions
 }
 
-get().then(questions => console.log(questions.data[0]))
